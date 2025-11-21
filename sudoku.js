@@ -1,10 +1,17 @@
-const fs = require ('fs')
+const fs = require('fs');
 
 function read() {
-  /**
-   * Прочесть файл puzzles.txt в кодировке 'utf-8' и вернуть эти данные из функции
-   */
+  const texts = fs.readFileSync('./puzzles.txt', 'utf-8').trim().split(/\r?\n/);
+  return texts.map((text) => {
+    const arr = [...text];
+    const board = [];
+    for (let i = 0; i < 9; i++) {
+      board.push(arr.slice(i * 9, i * 9 + 9));
+    }
+    return board;
+  });
 }
+console.log(read()[1]);
 
 function solve() {
   /**
